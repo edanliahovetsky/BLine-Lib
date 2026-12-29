@@ -136,15 +136,28 @@ To convert an old position, use `x' = length / 2 - x`, `y' = width / 2 - y` and
    loads it, because BLine can't tell which coordinates it holds. If it's an old
    file, open it in BLine Web and convert it. If you already converted its numbers
    by hand, wrap the array as shown and leave the numbers alone.
-2. **Paths and poses written in Java.** Convert these yourself. BLine can't detect
-   old numbers in code.
-3. **`FlippingUtil.fieldSizeX` and `fieldSizeY` are gone.** Delete code that sets
+
+   Don't open new path files in BLine-GUI, or in BLine Web v1.0.0 or earlier. They
+   show the path as empty, and saving can then erase it.
+2. **Paths and poses written in Java.** Convert these yourself, including headings
+   you pass to `getStartPose(...)` and `getAuthoredStartPose(...)`. BLine can't
+   detect old numbers in code.
+3. **Gyro heading.** A robot facing the red wall is now at 180°, not 0°. If your code
+   zeroes the gyro there, set the pose heading to 180° instead. A red robot facing
+   the blue wall is at 0°. This matters most for a path that starts with a
+   translation: `withPoseReset()` keeps the heading your robot already reports, so if
+   that's off by 180° the robot drives backward.
+4. **Starts with no heading.** `getStartPose()` and `getAuthoredStartPose()` now
+   assume the robot faces away from its own alliance wall: 180° for blue, 0° for a
+   flipped path. If yours starts any other way, start the path with a waypoint.
+5. **`FlippingUtil.fieldSizeX` and `fieldSizeY` are gone.** Delete code that sets
    them. Flipping no longer depends on the size of the field.
-4. **Mirrored fields.** `setFlipped`, `withShouldFlip` and `withDefaultShouldFlip`
+6. **Mirrored fields.** `setFlipped`, `withShouldFlip` and `withDefaultShouldFlip`
    now follow `FlippingUtil.symmetryType`. They used to do a half turn on every
-   field. If you added `withShouldMirror` to make red work on a mirrored field,
-   remove it.
-5. **Commands v3 while disabled.** WPILib no longer runs a command on a mechanism
+   field. If you added `withShouldMirror` to make red work on a mirrored field, make
+   these two changes together: set `FlippingUtil.symmetryType` to `kMirrored`, and
+   remove `withShouldMirror`. Making only one sends red to the wrong side.
+7. **Commands v3 while disabled.** WPILib no longer runs a command on a mechanism
    while the robot is disabled, unless that mechanism overrides
    `controllableDuringDisabled()`. Enable the robot before testing a path.
 
@@ -161,6 +174,11 @@ FlippingUtil.symmetryType = FlippingUtil.FieldSymmetry.kMirrored;
 | --- | --- |
 | `kRotational` (default) | (-7, -2) at 0° |
 | `kMirrored` | (-7, 2) at 0° |
+
+For an exact 180° turn written in Java, both directions are equally short, so red
+may not turn the matching way, especially on a mirrored field. It still ends at the
+right heading. To choose the direction, add a rotation target partway through the
+turn.
 
 The 2027 field's symmetry is announced at Kickoff. Check it before you trust a red
 auto.
@@ -190,8 +208,9 @@ it is private editor metadata and is not an authored robot-path element.
 
 For a manual reset, use `path.getAuthoredStartPose().ifPresent(drive::resetPose)`.
 It returns empty for a current-pose start; `getStartPose()` throws in that case.
-The overload taking a `Rotation2d` supplies the heading for a translation-only
-authored start. A starting waypoint supplies its own heading. For module
+For a translation-only start, it assumes the robot faces away from its own alliance
+wall. The overload taking a `Rotation2d` uses the heading you pass instead, such as
+the one your robot measures. A starting waypoint supplies its own heading. For module
 preorientation without an authored start, pass `drive::getPose` to
 `getInitialModuleDirection(...)`.
 
