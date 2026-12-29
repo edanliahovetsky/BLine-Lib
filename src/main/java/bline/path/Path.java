@@ -1703,7 +1703,10 @@ public class Path {
     }
 
     /**
-     * Returns the authored starting pose, using zero heading for a translation-only start.
+     * Returns the authored starting pose. A path that starts with a translation has no heading, so
+     * this assumes the robot faces away from its own alliance wall: 180 degrees, or 0 degrees once
+     * the path is flipped. If the robot starts any other way, start the path with a waypoint or use
+     * {@link #getAuthoredStartPose(Rotation2d)}.
      * A single destination or a path beginning with a rotation/event has no authored start.
      *
      * <pre>{@code
@@ -1715,8 +1718,10 @@ public class Path {
      * @see #getAuthoredStartPose(Rotation2d)
      */
     public Optional<Pose2d> getAuthoredStartPose() {
-        return getAuthoredStartPose(new Rotation2d());
+        return getAuthoredStartPose(awayFromOwnWall());
     }
+
+    private Rotation2d awayFromOwnWall() { return isFlipped() ? Rotation2d.ZERO : Rotation2d.PI; }
 
     /**
      * Returns the authored starting pose in this path's current flip/mirror state.
@@ -1742,14 +1747,15 @@ public class Path {
     }
 
     /**
-     * Returns the authored starting pose, using zero heading for a translation-only start.
+     * Returns the authored starting pose, assuming the robot faces away from its own alliance wall
+     * when the path starts with a translation.
      * Use {@link #getAuthoredStartPose()} when a path may instead start from the measured pose.
      *
      * @return the authored starting pose
      * @throws IllegalStateException if the elements are invalid or there is no authored start
      */
     public Pose2d getStartPose() {
-        return getStartPose(new Rotation2d());
+        return getStartPose(awayFromOwnWall());
     }
 
     /**
