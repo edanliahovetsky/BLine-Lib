@@ -229,7 +229,7 @@ public final class FollowPathV2 extends Command {
             return this;
         }
 
-        /** @return this builder, configured to flip for the red alliance (unknown means unflipped) */
+        /** @return this builder, configured to flip blue-authored paths for the red alliance (unknown means unflipped) */
         public Builder withDefaultShouldFlip() {
             return withShouldFlip(FollowerSession::redAlliance);
         }

@@ -23,7 +23,7 @@ class JsonPathCodecTest {
         Path.setDefaultHandoffMode(HandoffMode.RADIUS);
         writeConfig("{\"kinematic_constraints\":{\"default_max_velocity_meters_per_sec\":9,\"default_handoff_mode\":\"progress\"}}");
         Files.createDirectories(tempDir.resolve("paths"));
-        String body = "\"path_elements\":[{\"type\":\"translation\",\"x_meters\":1,\"y_meters\":0}]";
+        String body = "\"path_elements\":{\"field_center\":[{\"type\":\"translation\",\"x_meters\":1,\"y_meters\":0}]}";
         for (String invalid : new String[] {"\"handoff_mode\":\"typo\"", "\"tank_drive_direction\":false"}) {
             Files.writeString(tempDir.resolve("paths/Rejected.json"), "{" + body + "," + invalid + "}");
             assertThrows(IllegalArgumentException.class, () -> new Path(tempDir.toFile(), "Rejected"));
@@ -44,7 +44,7 @@ class JsonPathCodecTest {
             "{\"value\":1,\"start_ordinal\":0,\"end_ordinal\":2147483648}"};
         String[] fields = {"value", "start_ordinal", "end_ordinal"};
         for (int i = 0; i < entries.length; i++) {
-            Files.writeString(tempDir.resolve("paths/Bad limit.json"), "{\"path_elements\":[{\"type\":\"translation\",\"x_meters\":1,\"y_meters\":0}],\"constraints\":{\"max_velocity_meters_per_sec\":[" + entries[i] + "]}}");
+            Files.writeString(tempDir.resolve("paths/Bad limit.json"), "{\"path_elements\":{\"field_center\":[{\"type\":\"translation\",\"x_meters\":1,\"y_meters\":0}]},\"constraints\":{\"max_velocity_meters_per_sec\":[" + entries[i] + "]}}");
             var error = assertThrows(IllegalArgumentException.class, () -> new Path(tempDir.toFile(), "Bad limit"));
             assertTrue(error.getMessage().contains("Bad limit.json: constraints.max_velocity_meters_per_sec[0]." + fields[i]), error.getMessage());
         }
@@ -55,7 +55,7 @@ class JsonPathCodecTest {
         writeConfig("{}");
         Files.createDirectories(tempDir.resolve("paths"));
         var file = tempDir.resolve("paths/Score Left.json");
-        String elements = "\"path_elements\":[{\"type\":\"waypoint\",\"translation_target\":{\"x_meters\":1,\"y_meters\":2},\"rotation_target\":{\"rotation_radians\":0.7}}]";
+        String elements = "\"path_elements\":{\"field_center\":[{\"type\":\"waypoint\",\"translation_target\":{\"x_meters\":1,\"y_meters\":2},\"rotation_target\":{\"rotation_radians\":0.7}}]}";
         Files.writeString(file, "{" + elements + "}");
         assertEquals(DriveDirection.FORWARD, new Path(tempDir.toFile(), "Score Left").getTankDriveDirection());
         Files.writeString(file, "{\"tank_drive_direction\":\"backward\"," + elements + "}");
@@ -82,10 +82,10 @@ class JsonPathCodecTest {
         Files.createDirectories(tempDir.resolve("paths"));
         var file = tempDir.resolve("paths/Score Left.json");
         Files.writeString(file, """
-            {"handoff_mode":"radius", "path_elements":[
+            {"handoff_mode":"radius", "path_elements":{"field_center":[
               {"type":"translation", "x_meters":1, "y_meters":2,
                "handoff_mode":"progress", "intermediate_handoff_radius_meters":0.3}
-            ]}
+            ]}}
             """);
         var path = new Path(tempDir.toFile(), "Score Left.json");
         assertEquals(HandoffMode.PROGRESS, Path.getDefaultHandoffMode());
@@ -96,13 +96,13 @@ class JsonPathCodecTest {
         assertTrue(new Path(tempDir.toFile(), "Score Left").isValid());
 
         Files.writeString(file, """
-            {"path_elements":[{"type":"translation","y_meters":2}]}
+            {"path_elements":{"field_center":[{"type":"translation","y_meters":2}]}}
             """);
         var error = assertThrows(IllegalArgumentException.class, () -> new Path(tempDir.toFile(), "Score Left"));
         assertTrue(error.getMessage().contains("Score Left.json"));
         assertTrue(error.getMessage().contains("element 1.translation.x_meters is missing"), error.getMessage());
         Files.writeString(file, """
-            {"handoff_mode":"typo", "path_elements":[{"type":"translation","x_meters":1,"y_meters":2}]}
+            {"handoff_mode":"typo", "path_elements":{"field_center":[{"type":"translation","x_meters":1,"y_meters":2}]}}
             """);
         assertTrue(assertThrows(IllegalArgumentException.class, () -> new Path(tempDir.toFile(), "Score Left"))
             .getMessage().contains("handoff_mode"));
@@ -244,10 +244,10 @@ class JsonPathCodecTest {
     void loadPathFindsNestedConstraintKeysWithoutConstraintsBlock() throws ParseException {
         JSONObject pathJson = parseJson("""
             {
-              "path_elements": [
+              "path_elements": {"field_center":[
                 { "type": "translation", "x_meters": 0.0, "y_meters": 0.0 },
                 { "type": "translation", "x_meters": 2.0, "y_meters": 0.0 }
-              ],
+              ]},
               "future": {
                 "constraints_bundle": {
                   "max_velocity_meters_per_sec": [

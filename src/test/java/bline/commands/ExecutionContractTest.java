@@ -1,6 +1,5 @@
 package bline.commands;
 
-import bline.field.FlippingUtil;
 import bline.following.DriveType;
 import bline.following.FollowerSession;
 import bline.path.DriveDirection;
@@ -267,7 +266,7 @@ class ExecutionContractTest {
         flip.set(false);
         reset.initialize();
         assertEquals(1, robot.pose.getX(), 1e-9);
-        assertEquals(FlippingUtil.fieldSizeY - 2, robot.pose.getY(), 1e-9);
+        assertEquals(-2, robot.pose.getY(), 1e-9);
         reset.end(true);
         int resets = robot.resets;
         plain.initialize();

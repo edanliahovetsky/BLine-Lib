@@ -923,9 +923,9 @@ class FollowPathTest {
 
             assertNotNull(loggedPathTranslations[0], "Expected path translation list to be logged during initialization");
             assertEquals(1.0, loggedPathTranslations[0][0].getX(), 1e-9);
-            assertEquals(FlippingUtil.fieldSizeY - 2.0, loggedPathTranslations[0][0].getY(), 1e-9);
+            assertEquals(-2.0, loggedPathTranslations[0][0].getY(), 1e-9);
             assertEquals(3.0, loggedPathTranslations[0][1].getX(), 1e-9);
-            assertEquals(FlippingUtil.fieldSizeY - 4.0, loggedPathTranslations[0][1].getY(), 1e-9);
+            assertEquals(-4.0, loggedPathTranslations[0][1].getY(), 1e-9);
         } finally {
             FlippingUtil.symmetryType = originalSymmetryType;
         }
@@ -975,7 +975,7 @@ class FollowPathTest {
     }
 
     @Test
-    void shouldFlipUsesRotationalSymmetryEvenIfGlobalSymmetryIsMirrored() {
+    void shouldFlipFollowsTheConfiguredFieldSymmetry() {
         FlippingUtil.FieldSymmetry originalSymmetryType = FlippingUtil.symmetryType;
         try {
             FlippingUtil.symmetryType = FlippingUtil.FieldSymmetry.kMirrored;
@@ -1008,11 +1008,10 @@ class FollowPathTest {
             command.initialize();
 
             assertNotNull(loggedPathTranslations[0], "Expected path translation list to be logged during initialization");
-            assertEquals(FlippingUtil.fieldSizeX - 1.0, loggedPathTranslations[0][0].getX(), 1e-9);
-            assertEquals(FlippingUtil.fieldSizeY - 2.0, loggedPathTranslations[0][0].getY(), 1e-9);
-            assertEquals(FlippingUtil.fieldSizeX - 3.0, loggedPathTranslations[0][1].getX(), 1e-9);
-            assertEquals(FlippingUtil.fieldSizeY - 4.0, loggedPathTranslations[0][1].getY(), 1e-9);
-            assertEquals(FlippingUtil.FieldSymmetry.kMirrored, FlippingUtil.symmetryType, "flip() should restore prior symmetry type");
+            assertEquals(-1.0, loggedPathTranslations[0][0].getX(), 1e-9);
+            assertEquals(2.0, loggedPathTranslations[0][0].getY(), 1e-9);
+            assertEquals(-3.0, loggedPathTranslations[0][1].getX(), 1e-9);
+            assertEquals(4.0, loggedPathTranslations[0][1].getY(), 1e-9);
         } finally {
             FlippingUtil.symmetryType = originalSymmetryType;
         }

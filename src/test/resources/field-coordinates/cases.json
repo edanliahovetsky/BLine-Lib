@@ -1,0 +1,841 @@
+{
+  "contract_version": 1,
+  "tolerances": {
+    "meters": 0.0001,
+    "degrees": 0.01,
+    "headings": "compare modulo 360 degrees",
+    "alliance_pairs_meters": 0.02,
+    "alliance_pairs_degrees": 0.1
+  },
+  "frame_conversion": [
+    {
+      "name": "WPILib 2026-rebuilt-welded tag 26",
+      "field_length_meters": 16.541,
+      "field_width_meters": 8.069,
+      "blue_corner": {
+        "x_meters": 4.021861,
+        "y_meters": 4.034638,
+        "heading_degrees": 180.0
+      },
+      "field_center": {
+        "x_meters": 4.248639,
+        "y_meters": -0.000138,
+        "heading_degrees": 0.0
+      }
+    },
+    {
+      "name": "WPILib 2026-rebuilt-welded tag 10",
+      "field_length_meters": 16.541,
+      "field_width_meters": 8.069,
+      "blue_corner": {
+        "x_meters": 12.519177,
+        "y_meters": 4.034638,
+        "heading_degrees": 0.0
+      },
+      "field_center": {
+        "x_meters": -4.248677,
+        "y_meters": -0.000138,
+        "heading_degrees": 180.0
+      }
+    },
+    {
+      "name": "WPILib 2026-rebuilt-welded tag 1",
+      "field_length_meters": 16.541,
+      "field_width_meters": 8.069,
+      "blue_corner": {
+        "x_meters": 11.87798,
+        "y_meters": 7.424776,
+        "heading_degrees": 180.0
+      },
+      "field_center": {
+        "x_meters": -3.60748,
+        "y_meters": -3.390276,
+        "heading_degrees": 0.0
+      }
+    },
+    {
+      "name": "WPILib 2025-reefscape-welded tag 7",
+      "field_length_meters": 17.548,
+      "field_width_meters": 8.052,
+      "blue_corner": {
+        "x_meters": 13.890498,
+        "y_meters": 4.0259,
+        "heading_degrees": 0.0
+      },
+      "field_center": {
+        "x_meters": -5.116498,
+        "y_meters": 0.0001,
+        "heading_degrees": 180.0
+      }
+    },
+    {
+      "name": "WPILib 2025-reefscape-welded tag 18",
+      "field_length_meters": 17.548,
+      "field_width_meters": 8.052,
+      "blue_corner": {
+        "x_meters": 3.6576,
+        "y_meters": 4.0259,
+        "heading_degrees": 180.0
+      },
+      "field_center": {
+        "x_meters": 5.1164,
+        "y_meters": 0.0001,
+        "heading_degrees": 0.0
+      }
+    },
+    {
+      "name": "WPILib 2025-reefscape-welded tag 13",
+      "field_length_meters": 17.548,
+      "field_width_meters": 8.052,
+      "blue_corner": {
+        "x_meters": 0.851154,
+        "y_meters": 7.39648,
+        "heading_degrees": -54.0
+      },
+      "field_center": {
+        "x_meters": 7.922846,
+        "y_meters": -3.37048,
+        "heading_degrees": 126.0
+      }
+    },
+    {
+      "name": "WPILib 2024-crescendo tag 3",
+      "field_length_meters": 16.541,
+      "field_width_meters": 8.211,
+      "blue_corner": {
+        "x_meters": 16.579342,
+        "y_meters": 4.982718,
+        "heading_degrees": 180.0
+      },
+      "field_center": {
+        "x_meters": -8.308842,
+        "y_meters": -0.877218,
+        "heading_degrees": -0.0
+      }
+    },
+    {
+      "name": "WPILib 2024-crescendo tag 8",
+      "field_length_meters": 16.541,
+      "field_width_meters": 8.211,
+      "blue_corner": {
+        "x_meters": -0.0381,
+        "y_meters": 4.982718,
+        "heading_degrees": 0.0
+      },
+      "field_center": {
+        "x_meters": 8.3086,
+        "y_meters": -0.877218,
+        "heading_degrees": -180.0
+      }
+    },
+    {
+      "name": "WPILib 2024-crescendo tag 11",
+      "field_length_meters": 16.541,
+      "field_width_meters": 8.211,
+      "blue_corner": {
+        "x_meters": 11.904726,
+        "y_meters": 3.713226,
+        "heading_degrees": -60.0
+      },
+      "field_center": {
+        "x_meters": -3.634226,
+        "y_meters": 0.392274,
+        "heading_degrees": 120.0
+      }
+    },
+    {
+      "name": "BLine Web 2026 field, blue start",
+      "field_length_meters": 16.54,
+      "field_width_meters": 8.07,
+      "blue_corner": {
+        "x_meters": 1.27,
+        "y_meters": 2.035,
+        "heading_degrees": 0
+      },
+      "field_center": {
+        "x_meters": 7.0,
+        "y_meters": 2.0,
+        "heading_degrees": -180
+      }
+    },
+    {
+      "name": "old origin",
+      "field_length_meters": 16.54,
+      "field_width_meters": 8.07,
+      "blue_corner": {
+        "x_meters": 0,
+        "y_meters": 0,
+        "heading_degrees": 90
+      },
+      "field_center": {
+        "x_meters": 8.27,
+        "y_meters": 4.035,
+        "heading_degrees": -90
+      }
+    },
+    {
+      "name": "field center",
+      "field_length_meters": 16.54,
+      "field_width_meters": 8.07,
+      "blue_corner": {
+        "x_meters": 8.27,
+        "y_meters": 4.035,
+        "heading_degrees": -135
+      },
+      "field_center": {
+        "x_meters": 0,
+        "y_meters": 0,
+        "heading_degrees": 45
+      }
+    },
+    {
+      "name": "red corner",
+      "field_length_meters": 16.54,
+      "field_width_meters": 8.07,
+      "blue_corner": {
+        "x_meters": 16.54,
+        "y_meters": 8.07,
+        "heading_degrees": 180
+      },
+      "field_center": {
+        "x_meters": -8.27,
+        "y_meters": -4.035,
+        "heading_degrees": 0
+      }
+    }
+  ],
+  "transforms": [
+    {
+      "name": "blue start facing red",
+      "input": {
+        "x_meters": 7,
+        "y_meters": 2,
+        "heading_degrees": 180
+      },
+      "input_field_velocity": {
+        "vx_meters_per_sec": -1.5,
+        "vy_meters_per_sec": 0.5,
+        "omega_degrees_per_sec": 30
+      },
+      "rotational_flip": {
+        "x_meters": -7,
+        "y_meters": -2,
+        "heading_degrees": 0.0,
+        "field_velocity": {
+          "vx_meters_per_sec": 1.5,
+          "vy_meters_per_sec": -0.5,
+          "omega_degrees_per_sec": 30
+        }
+      },
+      "mirrored_flip": {
+        "x_meters": -7,
+        "y_meters": 2,
+        "heading_degrees": 0.0,
+        "field_velocity": {
+          "vx_meters_per_sec": 1.5,
+          "vy_meters_per_sec": 0.5,
+          "omega_degrees_per_sec": -30
+        }
+      },
+      "width_mirror": {
+        "x_meters": 7,
+        "y_meters": -2,
+        "heading_degrees": -180,
+        "field_velocity": {
+          "vx_meters_per_sec": -1.5,
+          "vy_meters_per_sec": -0.5,
+          "omega_degrees_per_sec": -30
+        }
+      }
+    },
+    {
+      "name": "blue start facing blue",
+      "input": {
+        "x_meters": 7,
+        "y_meters": 2,
+        "heading_degrees": 0
+      },
+      "input_field_velocity": {
+        "vx_meters_per_sec": 1,
+        "vy_meters_per_sec": 0,
+        "omega_degrees_per_sec": 0
+      },
+      "rotational_flip": {
+        "x_meters": -7,
+        "y_meters": -2,
+        "heading_degrees": -180,
+        "field_velocity": {
+          "vx_meters_per_sec": -1,
+          "vy_meters_per_sec": 0.0,
+          "omega_degrees_per_sec": 0.0
+        }
+      },
+      "mirrored_flip": {
+        "x_meters": -7,
+        "y_meters": 2,
+        "heading_degrees": -180,
+        "field_velocity": {
+          "vx_meters_per_sec": -1,
+          "vy_meters_per_sec": 0.0,
+          "omega_degrees_per_sec": 0.0
+        }
+      },
+      "width_mirror": {
+        "x_meters": 7,
+        "y_meters": -2,
+        "heading_degrees": 0.0,
+        "field_velocity": {
+          "vx_meters_per_sec": 1,
+          "vy_meters_per_sec": 0.0,
+          "omega_degrees_per_sec": 0.0
+        }
+      }
+    },
+    {
+      "name": "quarter turn",
+      "input": {
+        "x_meters": 3.25,
+        "y_meters": -1.75,
+        "heading_degrees": 90
+      },
+      "input_field_velocity": {
+        "vx_meters_per_sec": 0,
+        "vy_meters_per_sec": 2,
+        "omega_degrees_per_sec": -45
+      },
+      "rotational_flip": {
+        "x_meters": -3.25,
+        "y_meters": 1.75,
+        "heading_degrees": -90,
+        "field_velocity": {
+          "vx_meters_per_sec": 0.0,
+          "vy_meters_per_sec": -2,
+          "omega_degrees_per_sec": -45
+        }
+      },
+      "mirrored_flip": {
+        "x_meters": -3.25,
+        "y_meters": -1.75,
+        "heading_degrees": 90,
+        "field_velocity": {
+          "vx_meters_per_sec": 0.0,
+          "vy_meters_per_sec": 2,
+          "omega_degrees_per_sec": 45
+        }
+      },
+      "width_mirror": {
+        "x_meters": 3.25,
+        "y_meters": 1.75,
+        "heading_degrees": -90,
+        "field_velocity": {
+          "vx_meters_per_sec": 0.0,
+          "vy_meters_per_sec": -2,
+          "omega_degrees_per_sec": 45
+        }
+      }
+    },
+    {
+      "name": "diagonal",
+      "input": {
+        "x_meters": 5,
+        "y_meters": -3,
+        "heading_degrees": 35
+      },
+      "input_field_velocity": {
+        "vx_meters_per_sec": 1.2,
+        "vy_meters_per_sec": -0.4,
+        "omega_degrees_per_sec": 90
+      },
+      "rotational_flip": {
+        "x_meters": -5,
+        "y_meters": 3,
+        "heading_degrees": -145,
+        "field_velocity": {
+          "vx_meters_per_sec": -1.2,
+          "vy_meters_per_sec": 0.4,
+          "omega_degrees_per_sec": 90
+        }
+      },
+      "mirrored_flip": {
+        "x_meters": -5,
+        "y_meters": -3,
+        "heading_degrees": 145,
+        "field_velocity": {
+          "vx_meters_per_sec": -1.2,
+          "vy_meters_per_sec": -0.4,
+          "omega_degrees_per_sec": -90
+        }
+      },
+      "width_mirror": {
+        "x_meters": 5,
+        "y_meters": 3,
+        "heading_degrees": -35,
+        "field_velocity": {
+          "vx_meters_per_sec": 1.2,
+          "vy_meters_per_sec": 0.4,
+          "omega_degrees_per_sec": -90
+        }
+      }
+    },
+    {
+      "name": "negative heading",
+      "input": {
+        "x_meters": 0.5,
+        "y_meters": 3.9,
+        "heading_degrees": -120
+      },
+      "input_field_velocity": {
+        "vx_meters_per_sec": -2,
+        "vy_meters_per_sec": -1,
+        "omega_degrees_per_sec": 10
+      },
+      "rotational_flip": {
+        "x_meters": -0.5,
+        "y_meters": -3.9,
+        "heading_degrees": 60,
+        "field_velocity": {
+          "vx_meters_per_sec": 2,
+          "vy_meters_per_sec": 1,
+          "omega_degrees_per_sec": 10
+        }
+      },
+      "mirrored_flip": {
+        "x_meters": -0.5,
+        "y_meters": 3.9,
+        "heading_degrees": -60,
+        "field_velocity": {
+          "vx_meters_per_sec": 2,
+          "vy_meters_per_sec": -1,
+          "omega_degrees_per_sec": -10
+        }
+      },
+      "width_mirror": {
+        "x_meters": 0.5,
+        "y_meters": -3.9,
+        "heading_degrees": 120,
+        "field_velocity": {
+          "vx_meters_per_sec": -2,
+          "vy_meters_per_sec": 1,
+          "omega_degrees_per_sec": -10
+        }
+      }
+    },
+    {
+      "name": "field center",
+      "input": {
+        "x_meters": 0,
+        "y_meters": 0,
+        "heading_degrees": 0
+      },
+      "input_field_velocity": {
+        "vx_meters_per_sec": 0,
+        "vy_meters_per_sec": 0,
+        "omega_degrees_per_sec": 0
+      },
+      "rotational_flip": {
+        "x_meters": 0.0,
+        "y_meters": 0.0,
+        "heading_degrees": -180,
+        "field_velocity": {
+          "vx_meters_per_sec": 0.0,
+          "vy_meters_per_sec": 0.0,
+          "omega_degrees_per_sec": 0.0
+        }
+      },
+      "mirrored_flip": {
+        "x_meters": 0.0,
+        "y_meters": 0.0,
+        "heading_degrees": -180,
+        "field_velocity": {
+          "vx_meters_per_sec": 0.0,
+          "vy_meters_per_sec": 0.0,
+          "omega_degrees_per_sec": 0.0
+        }
+      },
+      "width_mirror": {
+        "x_meters": 0.0,
+        "y_meters": 0.0,
+        "heading_degrees": 0.0,
+        "field_velocity": {
+          "vx_meters_per_sec": 0.0,
+          "vy_meters_per_sec": 0.0,
+          "omega_degrees_per_sec": 0.0
+        }
+      }
+    }
+  ],
+  "path_files": [
+    {
+      "name": "new file",
+      "load": true,
+      "file": {
+        "path_elements": {
+          "field_center": [
+            {
+              "type": "waypoint",
+              "translation_target": {
+                "x_meters": 7.0,
+                "y_meters": 2.0
+              },
+              "rotation_target": {
+                "rotation_radians": 3.14159,
+                "profiled_rotation": true
+              }
+            },
+            {
+              "type": "translation",
+              "x_meters": 4.0,
+              "y_meters": 2.0
+            }
+          ]
+        },
+        "tank_drive_direction": "forward"
+      }
+    },
+    {
+      "name": "old blue-corner or hand-converted file",
+      "load": false,
+      "file": {
+        "path_elements": [
+          {
+            "type": "waypoint",
+            "translation_target": {
+              "x_meters": 7.0,
+              "y_meters": 2.0
+            },
+            "rotation_target": {
+              "rotation_radians": 3.14159,
+              "profiled_rotation": true
+            }
+          },
+          {
+            "type": "translation",
+            "x_meters": 4.0,
+            "y_meters": 2.0
+          }
+        ],
+        "tank_drive_direction": "forward"
+      }
+    },
+    {
+      "name": "plain marker beside a bare array",
+      "load": false,
+      "file": {
+        "coordinate_frame": "field_center",
+        "path_elements": [
+          {
+            "type": "waypoint",
+            "translation_target": {
+              "x_meters": 7.0,
+              "y_meters": 2.0
+            },
+            "rotation_target": {
+              "rotation_radians": 3.14159,
+              "profiled_rotation": true
+            }
+          },
+          {
+            "type": "translation",
+            "x_meters": 4.0,
+            "y_meters": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "unknown frame",
+      "load": false,
+      "file": {
+        "path_elements": {
+          "blue_corner": [
+            {
+              "type": "waypoint",
+              "translation_target": {
+                "x_meters": 7.0,
+                "y_meters": 2.0
+              },
+              "rotation_target": {
+                "rotation_radians": 3.14159,
+                "profiled_rotation": true
+              }
+            },
+            {
+              "type": "translation",
+              "x_meters": 4.0,
+              "y_meters": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "two frames",
+      "load": false,
+      "file": {
+        "path_elements": {
+          "field_center": [
+            {
+              "type": "waypoint",
+              "translation_target": {
+                "x_meters": 7.0,
+                "y_meters": 2.0
+              },
+              "rotation_target": {
+                "rotation_radians": 3.14159,
+                "profiled_rotation": true
+              }
+            },
+            {
+              "type": "translation",
+              "x_meters": 4.0,
+              "y_meters": 2.0
+            }
+          ],
+          "blue_corner": [
+            {
+              "type": "waypoint",
+              "translation_target": {
+                "x_meters": 7.0,
+                "y_meters": 2.0
+              },
+              "rotation_target": {
+                "rotation_radians": 3.14159,
+                "profiled_rotation": true
+              }
+            },
+            {
+              "type": "translation",
+              "x_meters": 4.0,
+              "y_meters": 2.0
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "frame without an array",
+      "load": false,
+      "file": {
+        "path_elements": {
+          "field_center": null
+        }
+      }
+    },
+    {
+      "name": "no elements key",
+      "load": false,
+      "file": {
+        "tank_drive_direction": "forward"
+      }
+    }
+  ],
+  "path_conversion": [
+    {
+      "name": "2026 path converted from the old editor field",
+      "field_length_meters": 16.54,
+      "field_width_meters": 8.07,
+      "blue_corner_file": {
+        "path_elements": [
+          {
+            "type": "waypoint",
+            "translation_target": {
+              "x_meters": 1.27,
+              "y_meters": 2.035,
+              "intermediate_handoff_radius_meters": 0.2
+            },
+            "rotation_target": {
+              "rotation_radians": 0.0,
+              "profiled_rotation": true
+            }
+          },
+          {
+            "type": "rotation",
+            "rotation_radians": 1.5708,
+            "t_ratio": 0.5,
+            "profiled_rotation": true
+          },
+          {
+            "type": "event_trigger",
+            "t_ratio": 0.75,
+            "lib_key": "intake"
+          },
+          {
+            "type": "translation",
+            "x_meters": 4.27,
+            "y_meters": 3.035,
+            "intermediate_handoff_radius_meters": 0.3
+          }
+        ],
+        "tank_drive_direction": "backward",
+        "constraints": {
+          "max_velocity_meters_per_sec": [
+            {
+              "value": 2.5,
+              "start_ordinal": 0,
+              "end_ordinal": 1
+            }
+          ]
+        }
+      },
+      "field_center_file": {
+        "path_elements": {
+          "field_center": [
+            {
+              "type": "waypoint",
+              "translation_target": {
+                "x_meters": 7.0,
+                "y_meters": 2.0,
+                "intermediate_handoff_radius_meters": 0.2
+              },
+              "rotation_target": {
+                "rotation_radians": 3.14159,
+                "profiled_rotation": true
+              }
+            },
+            {
+              "type": "rotation",
+              "rotation_radians": -1.57079,
+              "t_ratio": 0.5,
+              "profiled_rotation": true
+            },
+            {
+              "type": "event_trigger",
+              "t_ratio": 0.75,
+              "lib_key": "intake"
+            },
+            {
+              "type": "translation",
+              "x_meters": 4.0,
+              "y_meters": 1.0,
+              "intermediate_handoff_radius_meters": 0.3
+            }
+          ]
+        },
+        "tank_drive_direction": "backward",
+        "constraints": {
+          "max_velocity_meters_per_sec": [
+            {
+              "value": 2.5,
+              "start_ordinal": 0,
+              "end_ordinal": 1
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "alliance_pairs": [
+    {
+      "name": "WPILib 2026-rebuilt-welded blue tag 26 to red tag 10",
+      "symmetry": "rotational",
+      "blue": {
+        "x_meters": 4.248639,
+        "y_meters": -0.000138,
+        "heading_degrees": 0.0
+      },
+      "red": {
+        "x_meters": -4.248677,
+        "y_meters": -0.000138,
+        "heading_degrees": 180.0
+      }
+    },
+    {
+      "name": "WPILib 2026-rebuilt-welded blue tag 29 to red tag 13",
+      "symmetry": "rotational",
+      "blue": {
+        "x_meters": 8.262753,
+        "y_meters": 3.368537,
+        "heading_degrees": 180.0
+      },
+      "red": {
+        "x_meters": -8.262817,
+        "y_meters": -3.368813,
+        "heading_degrees": 0.0
+      }
+    },
+    {
+      "name": "WPILib 2025-reefscape-welded blue tag 18 to red tag 7",
+      "symmetry": "rotational",
+      "blue": {
+        "x_meters": 5.1164,
+        "y_meters": 0.0001,
+        "heading_degrees": 0.0
+      },
+      "red": {
+        "x_meters": -5.116498,
+        "y_meters": 0.0001,
+        "heading_degrees": 180.0
+      }
+    },
+    {
+      "name": "WPILib 2025-reefscape-welded blue tag 12 to red tag 2",
+      "symmetry": "rotational",
+      "blue": {
+        "x_meters": 7.922846,
+        "y_meters": 3.37068,
+        "heading_degrees": -126.0
+      },
+      "red": {
+        "x_meters": -7.923198,
+        "y_meters": -3.37048,
+        "heading_degrees": 54.0
+      }
+    },
+    {
+      "name": "WPILib 2024-crescendo blue tag 7 to red tag 4",
+      "symmetry": "mirrored",
+      "blue": {
+        "x_meters": 8.3086,
+        "y_meters": -1.442368,
+        "heading_degrees": -180.0
+      },
+      "red": {
+        "x_meters": -8.308842,
+        "y_meters": -1.442368,
+        "heading_degrees": -0.0
+      }
+    },
+    {
+      "name": "WPILib 2024-crescendo blue tag 14 to red tag 13",
+      "symmetry": "mirrored",
+      "blue": {
+        "x_meters": 2.949708,
+        "y_meters": 0.000352,
+        "heading_degrees": -180.0
+      },
+      "red": {
+        "x_meters": -2.949696,
+        "y_meters": 0.000352,
+        "heading_degrees": -0.0
+      }
+    },
+    {
+      "name": "WPILib 2023-chargedup blue tag 6 to red tag 3",
+      "symmetry": "mirrored",
+      "blue": {
+        "x_meters": 7.243445,
+        "y_meters": -0.417576,
+        "heading_degrees": -180.0
+      },
+      "red": {
+        "x_meters": -7.242683,
+        "y_meters": -0.417576,
+        "heading_degrees": -0.0
+      }
+    },
+    {
+      "name": "WPILib 2023-chargedup blue tag 8 to red tag 1",
+      "symmetry": "mirrored",
+      "blue": {
+        "x_meters": 7.243445,
+        "y_meters": 2.935224,
+        "heading_degrees": -180.0
+      },
+      "red": {
+        "x_meters": -7.242683,
+        "y_meters": 2.935224,
+        "heading_degrees": -0.0
+      }
+    }
+  ]
+}

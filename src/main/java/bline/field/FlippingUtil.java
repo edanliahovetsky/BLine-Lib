@@ -5,19 +5,23 @@ import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.geometry.Translation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 
-/*
-* Utility class for flipping positions/rotations to the other side of the field 
- * This is a copy of the FlippingUtil class from Pathplanner.
- * The file can be found at: https://github.com/mjansen4857/pathplanner/blob/main/pathplannerlib/src/main/java/com/pathplanner/lib/util/FlippingUtil.java
-*/
-
+/**
+ * Moves field-relative values between the two alliances' sides of the field.
+ *
+ * <p>Everything here uses WPILib's 2027 field coordinates: the origin is the center of the field,
+ * +X points toward the blue alliance wall, +Y points left when facing +X, and a heading of zero
+ * faces the blue wall. Flipping therefore does not depend on the size of the field. Every transform
+ * is its own inverse.
+ *
+ * <p>Adapted from PathPlanner's
+ * <a href="https://github.com/mjansen4857/pathplanner/blob/main/pathplannerlib/src/main/java/com/pathplanner/lib/util/FlippingUtil.java">FlippingUtil</a>.
+ */
 public class FlippingUtil {
-  /** The type of symmetry for the current field */
+  /**
+   * The symmetry of the current field, used by every flip including {@link
+   * bline.path.Path#setFlipped(boolean)}. Set it once, in the robot constructor.
+   */
   public static FieldSymmetry symmetryType = FieldSymmetry.kRotational;
-  /** The X size or length of the current field in meters */
-  public static double fieldSizeX = 16.54;
-  /** The Y size or width of the current field in meters */
-  public static double fieldSizeY = 8.07;
 
   /** Enum representing the different types of field symmetry */
   public enum FieldSymmetry {
@@ -26,38 +30,60 @@ public class FlippingUtil {
      * by 180 degrees
      */
     kRotational,
-    /** Field is mirrored vertically over the center of the field */
+    /** The red alliance side is the blue alliance side reflected across the field's center line */
     kMirrored
   }
 
   /**
-   * Flip a field position to the other side of the field, maintaining a blue alliance origin
+   * Flip a field position to the other side of the field, using {@link #symmetryType}
    *
    * @param pos The position to flip
    * @return The flipped position
    */
   public static Translation2d flipFieldPosition(Translation2d pos) {
-    return switch (symmetryType) {
-      case kMirrored -> new Translation2d(fieldSizeX - pos.getX(), pos.getY());
-      case kRotational -> new Translation2d(fieldSizeX - pos.getX(), fieldSizeY - pos.getY());
+    return flipFieldPosition(pos, symmetryType);
+  }
+
+  /**
+   * Flip a field position to the other side of a field with the given symmetry
+   *
+   * @param pos The position to flip
+   * @param symmetry The symmetry of the field
+   * @return The flipped position
+   */
+  public static Translation2d flipFieldPosition(Translation2d pos, FieldSymmetry symmetry) {
+    return switch (symmetry) {
+      case kMirrored -> new Translation2d(-pos.getX(), pos.getY());
+      case kRotational -> new Translation2d(-pos.getX(), -pos.getY());
     };
   }
 
   /**
-   * Flip a field rotation to the other side of the field, maintaining a blue alliance origin
+   * Flip a field rotation to the other side of the field, using {@link #symmetryType}
    *
    * @param rotation The rotation to flip
    * @return The flipped rotation
    */
   public static Rotation2d flipFieldRotation(Rotation2d rotation) {
-    return switch (symmetryType) {
+    return flipFieldRotation(rotation, symmetryType);
+  }
+
+  /**
+   * Flip a field rotation to the other side of a field with the given symmetry
+   *
+   * @param rotation The rotation to flip
+   * @param symmetry The symmetry of the field
+   * @return The flipped rotation
+   */
+  public static Rotation2d flipFieldRotation(Rotation2d rotation, FieldSymmetry symmetry) {
+    return switch (symmetry) {
       case kMirrored -> Rotation2d.PI.minus(rotation);
       case kRotational -> rotation.minus(Rotation2d.PI);
     };
   }
 
   /**
-   * Flip a field pose to the other side of the field, maintaining a blue alliance origin
+   * Flip a field pose to the other side of the field, using {@link #symmetryType}
    *
    * @param pose The pose to flip
    * @return The flipped pose
@@ -68,19 +94,19 @@ public class FlippingUtil {
   }
 
   /**
-   * Mirror a field position across the field width centerline, maintaining a blue alliance origin.
+   * Mirror a field position across the line joining the centers of the two alliance walls.
    *
-   * <p>This performs {@code y -> fieldSizeY - y} while leaving {@code x} unchanged.
+   * <p>This performs {@code y -> -y} while leaving {@code x} unchanged.
    *
    * @param pos The position to mirror
    * @return The mirrored position
    */
   public static Translation2d mirrorFieldPosition(Translation2d pos) {
-    return new Translation2d(pos.getX(), fieldSizeY - pos.getY());
+    return new Translation2d(pos.getX(), -pos.getY());
   }
 
   /**
-   * Mirror a field rotation across the field width centerline, maintaining a blue alliance origin.
+   * Mirror a field rotation across the line joining the centers of the two alliance walls.
    *
    * <p>This performs {@code theta -> -theta}.
    *
@@ -92,7 +118,7 @@ public class FlippingUtil {
   }
 
   /**
-   * Mirror a field pose across the field width centerline, maintaining a blue alliance origin.
+   * Mirror a field pose across the line joining the centers of the two alliance walls.
    *
    * @param pose The pose to mirror
    * @return The mirrored pose
@@ -103,8 +129,7 @@ public class FlippingUtil {
   }
 
   /**
-   * Flip field relative chassis speeds for the other side of the field, maintaining a blue alliance
-   * origin
+   * Flip field relative chassis speeds for the other side of the field, using {@link #symmetryType}
    *
    * @param fieldSpeeds Field relative chassis speeds
    * @return Flipped speeds

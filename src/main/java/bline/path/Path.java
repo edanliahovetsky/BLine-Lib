@@ -47,9 +47,13 @@ import org.wpilib.util.Pair;
  * Path path = new Path("myPath");  // loads from deploy/autos/paths/myPath.json
  * }</pre>
  * 
- * <h2>Alliance Flipping</h2>
- * <p>Paths can be flipped to the opposite alliance side using {@link #flip()} and
- * {@link #undoFlip()}. This uses {@link FlippingUtil} to transform coordinates.
+ * <h2>Field Coordinates and Alliance Flipping</h2>
+ * <p>Positions and headings use WPILib's 2027 field coordinates: the origin is the center of the
+ * field, +X points toward the blue alliance wall, and a heading of zero faces the blue wall. A blue
+ * robot starting at its own wall and facing the field has a positive x and a heading of 180 degrees.
+ *
+ * <p>Author paths for the blue alliance. {@link #setFlipped(boolean)} moves them to the red side
+ * with the field symmetry in {@link FlippingUtil#symmetryType}.
  * 
  * @see PathElement
  * @see PathConstraints
@@ -939,7 +943,7 @@ public class Path {
     // The numerical defaults are loaded lazily when the first path needs them.
     private record DefaultState(DefaultGlobalConstraints constraints, HandoffMode handoffMode) {}
     private static volatile DefaultState defaultState = new DefaultState(null, HandoffMode.RADIUS);
-    private boolean flipped = false;
+    private FlippingUtil.FieldSymmetry appliedFlip = null;
     private boolean mirrored = false;
     private Optional<HandoffMode> handoffMode = Optional.empty();
     private DriveDirection tankDriveDirection = DriveDirection.FORWARD;
@@ -1049,9 +1053,13 @@ public class Path {
 
     /**
      * Loads a Path from a JSON file in the specified autos directory.
+     *
+     * <p>The file must state that it uses field-center coordinates. A file drawn in the blue-corner
+     * coordinates of WPILib 2026 and earlier is refused, never converted; convert it in BLine Web.
      * 
      * @param autosDir The directory containing the autos folder structure
      * @param pathFileName The name of the path file (without .json extension)
+     * @throws IllegalArgumentException if the file is unreadable, malformed or not in field-center coordinates
      */
     public Path(File autosDir, String pathFileName) {
         Path loaded = JsonPathCodec.loadPath(autosDir, pathFileName.endsWith(".json") ? pathFileName : pathFileName + ".json");
@@ -1076,9 +1084,11 @@ public class Path {
 
     /**
      * Loads authored path data from JSON text; executable structure is validated when following.
+     * The text must state that it uses field-center coordinates, as path files do.
      * @param json path JSON text
      * @param defaults project defaults, or null to load project configuration
      * @return the authored path
+     * @throws IllegalArgumentException if the path is malformed or not in field-center coordinates
      */
     public static Path fromJson(String json, DefaultGlobalConstraints defaults) {
         return JsonPathCodec.loadPathFromJsonString(json, defaults);
@@ -1618,18 +1628,27 @@ public class Path {
 
     /**
      * Selects the desired alliance flip state. Repeating the same value has no effect.
-     * The transform is a half-turn around the field center; authored element order is preserved.
+     * The transform follows {@link FlippingUtil#symmetryType}: a half turn around the field center on
+     * a rotational field, or a reflection across the center line on a mirrored one. Unflipping always
+     * restores the original geometry. Authored element order is preserved.
      * @param flipped whether to use the opposite alliance's coordinates
      * @return this path
      */
     public Path setFlipped(boolean flipped) {
-        if (this.flipped != flipped) {
-            transformElements(
-                t -> new Translation2d(FlippingUtil.fieldSizeX - t.getX(), FlippingUtil.fieldSizeY - t.getY()),
-                r -> r.minus(Rotation2d.PI));
-            this.flipped = flipped;
+        FlippingUtil.FieldSymmetry wanted = flipped
+            ? java.util.Objects.requireNonNull(FlippingUtil.symmetryType, "FlippingUtil.symmetryType") : null;
+        if (appliedFlip != wanted) {
+            if (appliedFlip != null) flipElements(appliedFlip);
+            if (wanted != null) flipElements(wanted);
+            appliedFlip = wanted;
         }
         return this;
+    }
+
+    private void flipElements(FlippingUtil.FieldSymmetry symmetry) {
+        transformElements(
+            position -> FlippingUtil.flipFieldPosition(position, symmetry),
+            heading -> FlippingUtil.flipFieldRotation(heading, symmetry));
     }
 
     /**
@@ -1646,7 +1665,7 @@ public class Path {
     }
 
     /** @return whether alliance flipping is currently applied */
-    public boolean isFlipped() { return flipped; }
+    public boolean isFlipped() { return appliedFlip != null; }
 
     /** @return whether field-width reflection is currently applied */
     public boolean isMirrored() { return mirrored; }
@@ -1858,7 +1877,7 @@ public class Path {
     private Path(Path source, List<PathElement> elements) {
         pathElements = elements;
         pathConstraints = source.pathConstraints.copy();
-        flipped = source.flipped;
+        appliedFlip = source.appliedFlip;
         mirrored = source.mirrored;
         handoffMode = source.handoffMode;
         tankDriveDirection = source.tankDriveDirection;
