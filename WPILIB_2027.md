@@ -149,7 +149,9 @@ To convert an old position, use `x' = length / 2 - x`, `y' = width / 2 - y` and
    that's off by 180° the robot drives backward.
 4. **Starts with no heading.** `getStartPose()` and `getAuthoredStartPose()` now
    assume the robot faces away from its own alliance wall: 180° for blue, 0° for a
-   flipped path. If yours starts any other way, start the path with a waypoint.
+   flipped path. They used to assume a robot facing the red wall on both alliances.
+   If yours starts any other way, including a tank that starts facing its own wall
+   and drives backward, start the path with a waypoint.
 5. **`FlippingUtil.fieldSizeX` and `fieldSizeY` are gone.** Delete code that sets
    them. Flipping no longer depends on the size of the field.
 6. **Mirrored fields.** `setFlipped`, `withShouldFlip` and `withDefaultShouldFlip`
@@ -176,9 +178,10 @@ FlippingUtil.symmetryType = FlippingUtil.FieldSymmetry.kMirrored;
 | `kMirrored` | (-7, 2) at 0° |
 
 For an exact 180° turn written in Java, both directions are equally short, so red
-may not turn the matching way, especially on a mirrored field. It still ends at the
-right heading. To choose the direction, add a rotation target partway through the
-turn.
+may not turn the matching way, especially on a mirrored field. With profiled
+rotation off, a tiny gyro error can also change the direction of any 180° turn. The
+robot still ends at the right heading. To choose the direction, add a rotation
+target partway through the turn.
 
 The 2027 field's symmetry is announced at Kickoff. Check it before you trust a red
 auto.
@@ -206,8 +209,15 @@ authored start, `withPoseReset()` warns once and skips reset. The editor's grey
 preview-start robot supplies an equivalent movable start for its ideal preview;
 it is private editor metadata and is not an authored robot-path element.
 
-For a manual reset, use `path.getAuthoredStartPose().ifPresent(drive::resetPose)`.
-It returns empty for a current-pose start; `getStartPose()` throws in that case.
+Prefer `withPoseReset()`, which resets to the flipped start on red. To reset the pose
+yourself, flip the path first. A builder that flips works on its own copy, so your
+`path` stays on the blue side:
+
+```java
+path.copy().setFlipped(isRed).getAuthoredStartPose().ifPresent(drive::resetPose);
+```
+
+`getAuthoredStartPose()` returns empty for a current-pose start; `getStartPose()` throws in that case.
 For a translation-only start, it assumes the robot faces away from its own alliance
 wall. The overload taking a `Rotation2d` uses the heading you pass instead, such as
 the one your robot measures. A starting waypoint supplies its own heading. For module
