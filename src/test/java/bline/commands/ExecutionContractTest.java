@@ -1,6 +1,5 @@
 package bline.commands;
 
-import bline.field.FlippingUtil;
 import bline.following.DriveType;
 import bline.following.FollowerSession;
 import bline.path.DriveDirection;
@@ -18,6 +17,7 @@ import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
+import org.wpilib.simulation.DriverStationSim;
 import static org.junit.jupiter.api.Assertions.*;
 
 /** Execution contracts that historically failed on reuse, mutation or coroutine ownership. */
@@ -39,6 +39,8 @@ class ExecutionContractTest {
         FollowerSession.setTimestampSupplier(() -> time);
         FollowPath.clearPendingEventTriggers();
         FollowPathV2.clearPendingEventTriggers();
+        DriverStationSim.setEnabled(true);
+        DriverStationSim.notifyNewData();
     }
 
     @AfterEach void cleanup() {
@@ -47,6 +49,8 @@ class ExecutionContractTest {
         FollowPathV2.clearPendingEventTriggers();
         FollowerSession.setTimestampSupplier(null);
         FollowerSession.setDoubleLoggingConsumer(value -> {});
+        DriverStationSim.resetData();
+        DriverStationSim.notifyNewData();
     }
 
     private void cycle() { time += .02; scheduler.run(); }
@@ -262,7 +266,7 @@ class ExecutionContractTest {
         flip.set(false);
         reset.initialize();
         assertEquals(1, robot.pose.getX(), 1e-9);
-        assertEquals(FlippingUtil.fieldSizeY - 2, robot.pose.getY(), 1e-9);
+        assertEquals(-2, robot.pose.getY(), 1e-9);
         reset.end(true);
         int resets = robot.resets;
         plain.initialize();

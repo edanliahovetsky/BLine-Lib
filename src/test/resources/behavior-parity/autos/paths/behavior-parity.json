@@ -1,5 +1,5 @@
 {
-  "path_elements": [
+  "path_elements": { "field_center": [
     {
       "type": "waypoint",
       "translation_target": {
@@ -42,7 +42,7 @@
         "profiled_rotation": false
       }
     }
-  ],
+  ] },
   "constraints": {
     "max_velocity_meters_per_sec": [
       { "value": 2.4, "start_ordinal": 0, "end_ordinal": 0 },

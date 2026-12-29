@@ -15,7 +15,7 @@ java {
 
 repositories {
     maven {
-        url = "${System.getProperty('user.home')}/wpilib/2027_alpha7/maven"
+        url = "${System.getProperty('user.home')}/wpilib/2027/maven"
     }
     mavenCentral()
     
@@ -26,7 +26,7 @@ repositories {
 }
 
 ext {
-    wpiVersion = "2027.0.0-alpha-7"
+    wpiVersion = "2027.1-1.0-beta"
 }
 
 configurations {

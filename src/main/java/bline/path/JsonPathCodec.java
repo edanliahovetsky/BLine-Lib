@@ -24,6 +24,8 @@ import org.wpilib.system.Filesystem;
 final class JsonPathCodec {
     private JsonPathCodec() {}
 
+    private static final String FIELD_FRAME = "field_center";
+
     private static final String[][] PATH_CONSTRAINT_KEY_ALIASES = {
         { "max_velocity_meters_per_sec" },
         { "max_acceleration_meters_per_sec2" },
@@ -188,14 +190,11 @@ final class JsonPathCodec {
      *   <li><b>waypoint:</b> Combined translation and rotation target</li>
      * </ul>
      * 
-     * @param json The JSON object containing path_elements array
+     * @param json The JSON object containing path_elements
      * @return ArrayList of parsed PathElement objects
      */
     private static ArrayList<PathElement> parsePathElements(JSONObject json) {
-        Object raw = json.get("path_elements");
-        if (!(raw instanceof JSONArray items)) {
-            throw new IllegalArgumentException("path_elements must be an array");
-        }
+        JSONArray items = fieldCenterElements(json.get("path_elements"));
         ArrayList<PathElement> elements = new ArrayList<>(items.size());
         for (int index = 0; index < items.size(); index++) {
             String context = "element " + (index + 1);
@@ -217,6 +216,23 @@ final class JsonPathCodec {
             }
         }
         return elements;
+    }
+
+    private static JSONArray fieldCenterElements(Object raw) {
+        if (raw instanceof JSONArray) {
+            throw new IllegalArgumentException(
+                "path_elements does not say which field coordinates it uses, and WPILib 2027 moved the origin from the"
+                    + " blue corner to the field center. If this file was drawn in the old coordinates, open it in"
+                    + " BLine Web and convert it. If its numbers are already field-center, change"
+                    + " \"path_elements\": [...] to \"path_elements\": {\"" + FIELD_FRAME + "\": [...]}");
+        }
+        JSONObject frames = object(raw, "path_elements");
+        if (!frames.keySet().equals(java.util.Set.of(FIELD_FRAME))) {
+            throw new IllegalArgumentException("path_elements uses field coordinates " + frames.keySet()
+                + ", but this BLine-Lib version reads only \"" + FIELD_FRAME + "\"");
+        }
+        if (frames.get(FIELD_FRAME) instanceof JSONArray items) return items;
+        throw new IllegalArgumentException("path_elements." + FIELD_FRAME + " must be an array");
     }
 
     private static TranslationTarget translation(JSONObject json, String context) {

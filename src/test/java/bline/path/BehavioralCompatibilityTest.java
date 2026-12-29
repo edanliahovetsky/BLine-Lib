@@ -42,14 +42,10 @@ class BehavioralCompatibilityTest {
 
     private final CommandScheduler scheduler = CommandScheduler.getInstance();
     private double timeSeconds;
-    private double originalFieldSizeX;
-    private double originalFieldSizeY;
     private FlippingUtil.FieldSymmetry originalSymmetryType;
 
     @BeforeEach
     void setUp() {
-        originalFieldSizeX = FlippingUtil.fieldSizeX;
-        originalFieldSizeY = FlippingUtil.fieldSizeY;
         originalSymmetryType = FlippingUtil.symmetryType;
         resetDriverStation();
         FollowerSession.setTimestampSupplier(() -> timeSeconds);
@@ -61,8 +57,6 @@ class BehavioralCompatibilityTest {
         resetScheduler();
         scheduler.enable();
         resetDriverStation();
-        FlippingUtil.fieldSizeX = originalFieldSizeX;
-        FlippingUtil.fieldSizeY = originalFieldSizeY;
         FlippingUtil.symmetryType = originalSymmetryType;
     }
 
@@ -113,24 +107,19 @@ class BehavioralCompatibilityTest {
     }
 
     @Test
-    void existingFieldDefaultsRemainStable() {
-        assertEquals(16.54, FlippingUtil.fieldSizeX, EPSILON);
-        assertEquals(8.07, FlippingUtil.fieldSizeY, EPSILON);
+    void fieldSymmetryDefaultsToRotational() {
         assertEquals(FlippingUtil.FieldSymmetry.kRotational, FlippingUtil.symmetryType);
     }
 
     @Test
-    void publicPathAndBuilderUseConfiguredFieldDimensionsForFlipAndMirror() throws URISyntaxException {
-        FlippingUtil.fieldSizeX = 18.0;
-        FlippingUtil.fieldSizeY = 9.0;
-
+    void publicPathAndBuilderFlipAndMirrorAroundTheFieldCenter() throws URISyntaxException {
         Path flippedPath = loadRepresentativePath();
         flippedPath.flip();
         assertEquals(
             List.of(
-                new Translation2d(16.75, 6.50),
-                new Translation2d(13.25, 5.75),
-                new Translation2d(11.00, 7.50)
+                new Translation2d(-1.25, -2.50),
+                new Translation2d(-4.75, -3.25),
+                new Translation2d(-7.00, -1.50)
             ),
             flippedPath.getTranslations()
         );
@@ -140,9 +129,9 @@ class BehavioralCompatibilityTest {
         mirroredPath.mirror();
         assertEquals(
             List.of(
-                new Translation2d(1.25, 6.50),
-                new Translation2d(4.75, 5.75),
-                new Translation2d(7.00, 7.50)
+                new Translation2d(1.25, -2.50),
+                new Translation2d(4.75, -3.25),
+                new Translation2d(7.00, -1.50)
             ),
             mirroredPath.getTranslations()
         );
@@ -155,7 +144,7 @@ class BehavioralCompatibilityTest {
             .ignoringDisable(true);
 
         scheduleAndRunOnce(flippedCommand);
-        assertPose(flippedRobot.pose, new Pose2d(16.75, 6.50, Rotation2d.fromDegrees(-150.0)));
+        assertPose(flippedRobot.pose, new Pose2d(-1.25, -2.50, Rotation2d.fromDegrees(-150.0)));
 
         resetScheduler();
 
@@ -165,7 +154,7 @@ class BehavioralCompatibilityTest {
             .ignoringDisable(true);
 
         scheduleAndRunOnce(mirroredCommand);
-        assertPose(mirroredRobot.pose, new Pose2d(1.25, 6.50, Rotation2d.fromDegrees(-30.0)));
+        assertPose(mirroredRobot.pose, new Pose2d(1.25, -2.50, Rotation2d.fromDegrees(-30.0)));
     }
 
     @Test
@@ -180,7 +169,7 @@ class BehavioralCompatibilityTest {
 
         scheduleAndRunOnce(command);
 
-        assertPose(robot.pose, new Pose2d(15.29, 5.57, Rotation2d.fromDegrees(-150.0)));
+        assertPose(robot.pose, new Pose2d(-1.25, -2.50, Rotation2d.fromDegrees(-150.0)));
     }
 
     @Test
