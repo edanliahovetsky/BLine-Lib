@@ -110,6 +110,9 @@ TimedRobot projects were not affected.
 
 ## Field coordinates
 
+**This section applies to BLine 2027.0.0-beta.4 and later. Don't convert anything for
+beta.3, which still uses the old coordinates.**
+
 WPILib 2027.1-1 beta moved the field origin. BLine uses the new coordinates
 everywhere: paths, poses, pose resets, flips and logged geometry.
 
@@ -137,10 +140,10 @@ To convert an old position, use `x' = length / 2 - x`, `y' = width / 2 - y` and
    file, open it in BLine Web and convert it. If you already converted its numbers
    by hand, wrap the array as shown and leave the numbers alone.
 
-   Hand-converted 180° turns can go the wrong way on red. If you still have the
-   original file, let BLine Web convert that instead. If not, check those turns on
-   red, or add a rotation target partway through to set the direction. Don't round
-   the converted headings, because that can reverse the turn.
+   Hand-converted 180° turns can go the wrong way. If you still have the original
+   file, let BLine Web convert that instead. If not, check those turns on both
+   alliances, or add a rotation target partway through to set the direction. Don't
+   round the converted headings, because that can reverse the turn.
 
    Don't open new path files in BLine-GUI, or in BLine Web v1.0.0 or earlier. They
    show the path as empty, and saving can then erase it.
@@ -223,8 +226,8 @@ path.copy().setFlipped(isRed).getAuthoredStartPose().ifPresent(drive::resetPose)
 ```
 
 `getAuthoredStartPose()` returns empty for a current-pose start; `getStartPose()` throws in that case.
-For a translation-only start, it assumes the robot faces away from its own alliance
-wall. The overload taking a `Rotation2d` uses the heading you pass instead, such as
+For a translation-only start, beta.4 and later assume the robot faces away from its own
+alliance wall; beta.3 uses a heading of 0°. The overload taking a `Rotation2d` uses the heading you pass instead, such as
 the one your robot measures. A starting waypoint supplies its own heading. For module
 preorientation without an authored start, pass `drive::getPose` to
 `getInitialModuleDirection(...)`.

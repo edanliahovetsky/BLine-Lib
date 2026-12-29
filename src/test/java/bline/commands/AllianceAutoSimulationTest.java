@@ -112,6 +112,7 @@ class AllianceAutoSimulationTest {
         Pose2d real = awayFromOwnWall(red);
         Path path = translationsOnly();
         Pose2d reset = path.copy().setFlipped(red).getAuthoredStartPose().orElseThrow();
+        assertEquals(reset, path.copy().setFlipped(red).getStartPose());
         Run run = new Run();
         run.reset(reset);
         follow(run, path, red, false);
