@@ -110,11 +110,12 @@ class AllianceAutoSimulationTest {
     void resettingToAStartWithoutAHeadingDrivesTheRealRobotAlongThePath(AllianceStationID station) {
         boolean red = station == AllianceStationID.RED_2;
         Pose2d real = awayFromOwnWall(red);
-        Path path = translationsOnly().setFlipped(red);
+        Path path = translationsOnly();
+        Pose2d reset = path.copy().setFlipped(red).getAuthoredStartPose().orElseThrow();
         Run run = new Run();
-        run.reset(path.getAuthoredStartPose().orElseThrow());
-        follow(run, path, false);
-        assertRealRobotEndsAt(red ? -3 : 3, red ? -2 : 2, real, path.getStartPose(), run.end());
+        run.reset(reset);
+        follow(run, path, red, false);
+        assertRealRobotEndsAt(red ? -3 : 3, red ? -2 : 2, real, reset, run.end());
     }
 
     @ParameterizedTest
@@ -122,13 +123,14 @@ class AllianceAutoSimulationTest {
     void poseResetTrustsTheGyroWhenThePathHasNoStartHeading(AllianceStationID station, double gyroDegrees, boolean reachesTheEnd) {
         boolean red = station == AllianceStationID.RED_2;
         Pose2d real = awayFromOwnWall(red);
-        Path path = translationsOnly().setFlipped(red);
+        Path path = translationsOnly();
         Rotation2d gyro = Rotation2d.fromDegrees(gyroDegrees);
         Run run = new Run();
         run.reset(new Pose2d(0, 0, gyro));
-        follow(run, path, true);
+        follow(run, path, red, true);
         double end = reachesTheEnd ? 3 : 11;
-        assertRealRobotEndsAt(red ? -end : end, red ? -2 : 2, real, path.getStartPose(gyro), run.end());
+        Pose2d reset = new Pose2d(real.getTranslation(), gyro);
+        assertRealRobotEndsAt(red ? -end : end, red ? -2 : 2, real, reset, run.end());
     }
 
     private static Pose2d awayFromOwnWall(boolean red) {
@@ -139,12 +141,12 @@ class AllianceAutoSimulationTest {
         return new Path(List.of(new Path.TranslationTarget(7, 2), new Path.TranslationTarget(3, 2)), null, DEFAULTS);
     }
 
-    private void follow(Run run, Path path, boolean resetPose) {
+    private void follow(Run run, Path path, boolean red, boolean resetPose) {
         DriverStationSim.setEnabled(true);
         DriverStationSim.notifyNewData();
         CommandScheduler scheduler = CommandScheduler.getInstance();
         FollowPathV2 command = new FollowPathV2.Builder(DriveType.SWERVE, new Subsystem() {}, run::pose, run::reset, run::velocity,
-            run::accept, pid(3), pid(4), pid(1)).build(path);
+            run::accept, pid(3), pid(4), pid(1)).withShouldFlip(() -> red).build(path);
         if (resetPose) command = command.withPoseReset();
         FollowPathV2 scheduled = command;
         scheduler.schedule(scheduled);

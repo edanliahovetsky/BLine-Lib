@@ -1707,10 +1707,14 @@ public class Path {
      * this assumes the robot faces away from its own alliance wall: 180 degrees, or 0 degrees once
      * the path is flipped. If the robot starts any other way, start the path with a waypoint or use
      * {@link #getAuthoredStartPose(Rotation2d)}.
-     * A single destination or a path beginning with a rotation/event has no authored start.
+     *
+     * <p>The pose follows this path's own flip state. A builder that flips works on a private copy, so
+     * flip this path first or use the command's {@code withPoseReset()} instead.
+     *
+     * <p>A single destination or a path beginning with a rotation/event has no authored start.
      *
      * <pre>{@code
-     * path.getAuthoredStartPose().ifPresent(drive::resetPose);
+     * path.copy().setFlipped(isRed).getAuthoredStartPose().ifPresent(drive::resetPose);
      * }</pre>
      *
      * @return the authored start, or empty when execution must start from the measured pose
