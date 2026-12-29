@@ -1,6 +1,9 @@
 package bline.field;
 
+import bline.commands.FollowPathV2;
 import bline.field.FlippingUtil.FieldSymmetry;
+import bline.following.DriveType;
+import bline.following.FollowerSession;
 import bline.path.DriveDirection;
 import bline.path.Path;
 import java.io.InputStreamReader;
@@ -17,8 +20,11 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.EnumSource;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.wpilib.command2.Subsystem;
+import org.wpilib.math.controller.PIDController;
 import org.wpilib.math.geometry.Pose2d;
 import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.geometry.Twist2d;
 import org.wpilib.math.kinematics.ChassisVelocities;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -120,6 +126,61 @@ class FieldCoordinatesContractTest {
         }
     }
 
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("halfTurns")
+    void aConvertedHalfTurnStillSweepsTheSameWayOnBothAlliances(String name, JSONObject testCase) {
+        JSONObject converted = object(testCase, "field_center");
+        String file = """
+            {"path_elements": {"field_center": [
+              {"type": "waypoint", "translation_target": {"x_meters": 7.0, "y_meters": 2.0}, "rotation_target": {"rotation_radians": %s}},
+              {"type": "waypoint", "translation_target": {"x_meters": 3.0, "y_meters": 2.0}, "rotation_target": {"rotation_radians": %s}}
+            ]}}
+            """.formatted(converted.get("start_radians"), converted.get("end_radians"));
+        double turn = number(testCase, "turn_degrees");
+        Path blue = Path.fromJson(file, DEFAULTS);
+        assertEquals(turn, degreesTurned(blue), 5);
+        for (FieldSymmetry symmetry : FieldSymmetry.values()) {
+            FlippingUtil.symmetryType = symmetry;
+            assertEquals(symmetry == FieldSymmetry.kRotational ? turn : -turn, degreesTurned(blue.copy().setFlipped(true)), 5);
+        }
+    }
+
+    private static double degreesTurned(Path path) {
+        double[] time = {0};
+        double turned = 0;
+        Pose2d[] pose = {Pose2d.ZERO};
+        ChassisVelocities[] velocity = {new ChassisVelocities()};
+        FollowerSession.setTimestampSupplier(() -> time[0]);
+        try {
+            FollowPathV2 command = new FollowPathV2.Builder(DriveType.SWERVE, new Subsystem() {}, () -> pose[0], value -> pose[0] = value,
+                () -> velocity[0], value -> velocity[0] = value, new PIDController(3, 0, 0), new PIDController(4, 0, 0),
+                new PIDController(1, 0, 0)).build(path).withPoseReset();
+            command.initialize();
+            while (!command.isFinished() && time[0] < 20) {
+                time[0] += .02;
+                command.execute();
+                turned += velocity[0].omega * .02;
+                pose[0] = pose[0].plus(new Twist2d(velocity[0].vx * .02, velocity[0].vy * .02, velocity[0].omega * .02).exp());
+            }
+            assertTrue(command.isFinished());
+            command.end(false);
+        } finally {
+            FollowerSession.setTimestampSupplier(null);
+        }
+        return Math.toDegrees(turned);
+    }
+
+    @Test void aMirroredFieldNeedsTheSymmetrySetAndTheExtraMirrorRemovedTogether() {
+        Path blue = waypoint(new Pose2d(7, 2, Rotation2d.PI));
+        Pose2d right = new Pose2d(-7, 2, Rotation2d.ZERO);
+        Pose2d wrong = new Pose2d(-7, -2, Rotation2d.ZERO);
+        assertPose(right, only(blue.copy().setFlipped(true).setMirrored(true)), METERS, DEGREES);
+        assertPose(wrong, only(blue.copy().setFlipped(true)), METERS, DEGREES);
+        FlippingUtil.symmetryType = FieldSymmetry.kMirrored;
+        assertPose(wrong, only(blue.copy().setFlipped(true).setMirrored(true)), METERS, DEGREES);
+        assertPose(right, only(blue.copy().setFlipped(true)), METERS, DEGREES);
+    }
+
     @Test void anOldFileIsRefusedWithBothWaysToFixItAndItsConvertedFormLoads() {
         String old = object(conversion(), "blue_corner_file").toJSONString();
         String message = assertThrows(IllegalArgumentException.class, () -> Path.fromJson(old, DEFAULTS)).getMessage();
@@ -130,6 +191,7 @@ class FieldCoordinatesContractTest {
 
     private static Stream<Arguments> transforms() { return named("transforms"); }
     private static Stream<Arguments> alliancePairs() { return named("alliance_pairs"); }
+    private static Stream<Arguments> halfTurns() { return named("half_turns"); }
     private static Stream<Arguments> pathFiles() { return named("path_files"); }
 
     private static Stream<Arguments> named(String section) {

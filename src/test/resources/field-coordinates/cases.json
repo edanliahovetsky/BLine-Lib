@@ -5,7 +5,8 @@
     "degrees": 0.01,
     "headings": "compare modulo 360 degrees",
     "alliance_pairs_meters": 0.02,
-    "alliance_pairs_degrees": 0.1
+    "alliance_pairs_degrees": 0.1,
+    "converted_heading_radians": 1e-09
   },
   "frame_conversion": [
     {
@@ -688,13 +689,13 @@
                 "intermediate_handoff_radius_meters": 0.2
               },
               "rotation_target": {
-                "rotation_radians": 3.14159,
+                "rotation_radians": 3.141592653589793,
                 "profiled_rotation": true
               }
             },
             {
               "type": "rotation",
-              "rotation_radians": -1.57079,
+              "rotation_radians": -1.5707926535897931,
               "t_ratio": 0.5,
               "profiled_rotation": true
             },
@@ -836,6 +837,68 @@
         "y_meters": 2.935224,
         "heading_degrees": -0.0
       }
+    }
+  ],
+  "half_turns": [
+    {
+      "name": "0 to 180 degrees",
+      "blue_corner": {
+        "start_radians": 0.0,
+        "end_radians": 3.14159
+      },
+      "field_center": {
+        "start_radians": 3.141592653589793,
+        "end_radians": -2.6535897932333796e-06
+      },
+      "turn_degrees": 180
+    },
+    {
+      "name": "180 to 0 degrees",
+      "blue_corner": {
+        "start_radians": 3.14159,
+        "end_radians": 0.0
+      },
+      "field_center": {
+        "start_radians": -2.6535897932333796e-06,
+        "end_radians": 3.141592653589793
+      },
+      "turn_degrees": -180
+    },
+    {
+      "name": "30 to -150 degrees",
+      "blue_corner": {
+        "start_radians": 0.5236,
+        "end_radians": -2.61799
+      },
+      "field_center": {
+        "start_radians": -2.617992653589793,
+        "end_radians": 0.5236026535897933
+      },
+      "turn_degrees": -180
+    },
+    {
+      "name": "-90 to 90 degrees",
+      "blue_corner": {
+        "start_radians": -1.5708,
+        "end_radians": 1.5708
+      },
+      "field_center": {
+        "start_radians": 1.5707926535897931,
+        "end_radians": -1.570792653589793
+      },
+      "turn_degrees": -180
+    },
+    {
+      "name": "-135 to 45 degrees",
+      "blue_corner": {
+        "start_radians": -2.35619,
+        "end_radians": 0.7854
+      },
+      "field_center": {
+        "start_radians": 0.7854026535897933,
+        "end_radians": -2.356192653589793
+      },
+      "turn_degrees": 180
     }
   ]
 }
