@@ -1,13 +1,13 @@
 # BLine-Lib 2027 beta
 
-BLine **2027.0.0-beta.4** targets **WPILib 2027.1-1.0-beta and Java 25**.
+BLine **2027.0.0-beta.3** targets **WPILib 2027.0.0-alpha-7 and Java 25**.
 The stable WPILib 2026 release
 remains on [`main`](https://github.com/edanliahovetsky/BLine-Lib).
-It supports later WPILib releases that keep the 2027.1-1 version prefix.
+Later WPILib alphas require validation before being called supported.
 
 ## Installation
 
-In a WPILib 2027.1-1.0-beta Java project, use **WPILib: Manage Vendor
+In a WPILib 2027.0.0-alpha-7 Java project, use **WPILib: Manage Vendor
 Libraries → Install new libraries (online)** with:
 
 ```text
@@ -23,7 +23,7 @@ The command-line equivalent from the robot project is:
 
 Use `gradlew.bat` on Windows. Remove an older `BLine-Lib.json` first so the
 project has only one BLine vendordep. The beta resolves
-`com.github.edanliahovetsky:BLine-Lib:v2027.0.0-beta.4` from JitPack and includes
+`com.github.edanliahovetsky:BLine-Lib:v2027.0.0-beta.3` from JitPack and includes
 binary, sources, and Javadoc jars. Select the command framework in your robot
 project; BLine does not install Commands v2 or v3 for you.
 

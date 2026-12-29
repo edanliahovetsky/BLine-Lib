@@ -1,8 +1,8 @@
 <h1 align="center">BLine-Lib</h1>
 
 <p align="center">
-  <a href="BLine-Lib-2027.json"><img src="https://img.shields.io/badge/version-2027.0.0--beta.4-2563eb" alt="BLine 2027.0.0-beta.4"></a>
-  <a href="BLine-Lib-2027.json"><img src="https://img.shields.io/badge/WPILib-2027.1--1.0--beta-c1121f" alt="WPILib 2027.1-1.0-beta"></a>
+  <a href="BLine-Lib-2027.json"><img src="https://img.shields.io/badge/version-2027.0.0--beta.3-2563eb" alt="BLine 2027.0.0-beta.3"></a>
+  <a href="BLine-Lib-2027.json"><img src="https://img.shields.io/badge/WPILib-2027.0.0--alpha--7-c1121f" alt="WPILib 2027.0.0 Alpha 7"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-BSD--3--Clause-0f766e" alt="BSD 3-Clause License"></a>
 </p>
 
@@ -12,7 +12,7 @@ built around practical tuning, quick iteration, and rapid empirical testing in
 time-constrained build-season environments.
 
 > [!IMPORTANT]
-> This is **BLine 2027.0.0-beta.4** for **WPILib 2027.1-1.0-beta and Java 25**,
+> This is **BLine 2027.0.0-beta.3** for **WPILib 2027.0.0-alpha-7 and Java 25**,
 > with Commands v3 and v2, swerve, tank and mecanum support.
 > Read the [2027 guide](WPILIB_2027.md) for setup and migration.
 > The `main` branch remains the stable WPILib 2026 release line.
@@ -35,7 +35,7 @@ time-constrained build-season environments.
 
 ## Installation
 
-Use a **WPILib 2027.1-1.0-beta Java project with Java 25** and its chosen
+Use a **WPILib 2027.0.0-alpha-7 Java project with Java 25** and its chosen
 Commands v2 or v3 framework. In WPILib VS Code, open **WPILib: Manage Vendor
 Libraries**, choose **Install new libraries (online)**, and paste:
 
@@ -43,7 +43,7 @@ Libraries**, choose **Install new libraries (online)**, and paste:
 https://raw.githubusercontent.com/edanliahovetsky/BLine-Lib/wpilib-2027/BLine-Lib-2027.json
 ```
 
-Build the robot project to download `v2027.0.0-beta.4` from JitPack. Keep only
+Build the robot project to download `v2027.0.0-beta.3` from JitPack. Keep only
 one BLine vendordep in the project: replace an existing `BLine-Lib.json` when
 migrating to 2027. BLine includes both adapters, but your project must supply
 the matching WPILib command framework. See the [2027 guide](WPILIB_2027.md)
@@ -55,10 +55,6 @@ before updating older BLine code.
 > robot package WPILib's `OpModeRobot` scans at startup, which crashed OpModeRobot
 > projects. See the [import migration](WPILIB_2027.md#imports-and-internal-structure)
 > and [OpModeRobot notes](WPILIB_2027.md#opmoderobot-projects).
-
-> [!IMPORTANT]
-> WPILib 2027 moved the field origin to the center of the field. Older path files
-> are refused until you convert them. See [Field coordinates](WPILIB_2027.md#field-coordinates).
 
 WPILib 2026 projects should continue using the [stable installation](https://github.com/edanliahovetsky/BLine-Lib/tree/main#installation).
 
