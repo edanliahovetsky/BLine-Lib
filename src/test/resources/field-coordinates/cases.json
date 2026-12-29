@@ -689,13 +689,13 @@
                 "intermediate_handoff_radius_meters": 0.2
               },
               "rotation_target": {
-                "rotation_radians": 3.141592653589793,
+                "rotation_radians": 3.14159,
                 "profiled_rotation": true
               }
             },
             {
               "type": "rotation",
-              "rotation_radians": -1.5707926535897931,
+              "rotation_radians": -1.5707953071795862,
               "t_ratio": 0.5,
               "profiled_rotation": true
             },
@@ -847,8 +847,8 @@
         "end_radians": 3.14159
       },
       "field_center": {
-        "start_radians": 3.141592653589793,
-        "end_radians": -2.6535897932333796e-06
+        "start_radians": 3.14159,
+        "end_radians": -5.307179586466759e-06
       },
       "turn_degrees": 180
     },
@@ -859,8 +859,8 @@
         "end_radians": 0.0
       },
       "field_center": {
-        "start_radians": -2.6535897932333796e-06,
-        "end_radians": 3.141592653589793
+        "start_radians": -5.307179586466759e-06,
+        "end_radians": 3.14159
       },
       "turn_degrees": -180
     },
@@ -871,8 +871,8 @@
         "end_radians": -2.61799
       },
       "field_center": {
-        "start_radians": -2.617992653589793,
-        "end_radians": 0.5236026535897933
+        "start_radians": -2.6179953071795863,
+        "end_radians": 0.5236000000000001
       },
       "turn_degrees": -180
     },
@@ -883,8 +883,8 @@
         "end_radians": 1.5708
       },
       "field_center": {
-        "start_radians": 1.5707926535897931,
-        "end_radians": -1.570792653589793
+        "start_radians": 1.57079,
+        "end_radians": -1.5707953071795862
       },
       "turn_degrees": -180
     },
@@ -895,8 +895,42 @@
         "end_radians": 0.7854
       },
       "field_center": {
-        "start_radians": 0.7854026535897933,
-        "end_radians": -2.356192653589793
+        "start_radians": 0.7854000000000001,
+        "end_radians": -2.3561953071795863
+      },
+      "turn_degrees": 180
+    }
+  ],
+  "half_turns_with_one_edited_heading": [
+    {
+      "name": "start converted from 0, end set to 0 degrees",
+      "field_center": {
+        "start_radians": 3.14159,
+        "end_radians": 0.0
+      },
+      "turn_degrees": -180
+    },
+    {
+      "name": "start set to 0 degrees, end converted from 0",
+      "field_center": {
+        "start_radians": 0.0,
+        "end_radians": 3.14159
+      },
+      "turn_degrees": 180
+    },
+    {
+      "name": "start converted from 45, end set to 45 degrees",
+      "field_center": {
+        "start_radians": -2.3561953071795863,
+        "end_radians": 0.7854
+      },
+      "turn_degrees": -180
+    },
+    {
+      "name": "start set to -60 degrees, end converted from -60",
+      "field_center": {
+        "start_radians": -1.0472,
+        "end_radians": 2.0943899999999998
       },
       "turn_degrees": 180
     }

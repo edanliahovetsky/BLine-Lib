@@ -128,12 +128,12 @@ class FieldCoordinatesContractTest {
 
     @ParameterizedTest(name = "{0}")
     @MethodSource("halfTurns")
-    void aConvertedHalfTurnStillSweepsTheSameWayOnBothAlliances(String name, JSONObject testCase) {
+    void halfTurnsSweepTheExpectedWayOnBothAlliances(String name, JSONObject testCase) {
         JSONObject converted = object(testCase, "field_center");
         String file = """
             {"path_elements": {"field_center": [
-              {"type": "waypoint", "translation_target": {"x_meters": 7.0, "y_meters": 2.0}, "rotation_target": {"rotation_radians": %s}},
-              {"type": "waypoint", "translation_target": {"x_meters": 3.0, "y_meters": 2.0}, "rotation_target": {"rotation_radians": %s}}
+              {"type": "waypoint", "translation_target": {"x_meters": 7.0, "y_meters": 2.0}, "rotation_target": {"rotation_radians": %s, "profiled_rotation": true}},
+              {"type": "waypoint", "translation_target": {"x_meters": 3.0, "y_meters": 2.0}, "rotation_target": {"rotation_radians": %s, "profiled_rotation": true}}
             ]}}
             """.formatted(converted.get("start_radians"), converted.get("end_radians"));
         double turn = number(testCase, "turn_degrees");
@@ -191,7 +191,9 @@ class FieldCoordinatesContractTest {
 
     private static Stream<Arguments> transforms() { return named("transforms"); }
     private static Stream<Arguments> alliancePairs() { return named("alliance_pairs"); }
-    private static Stream<Arguments> halfTurns() { return named("half_turns"); }
+    private static Stream<Arguments> halfTurns() {
+        return Stream.concat(named("half_turns"), named("half_turns_with_one_edited_heading"));
+    }
     private static Stream<Arguments> pathFiles() { return named("path_files"); }
 
     private static Stream<Arguments> named(String section) {
