@@ -137,6 +137,11 @@ To convert an old position, use `x' = length / 2 - x`, `y' = width / 2 - y` and
    file, open it in BLine Web and convert it. If you already converted its numbers
    by hand, wrap the array as shown and leave the numbers alone.
 
+   Hand-converted 180° turns can go the wrong way on red. If you still have the
+   original file, let BLine Web convert that instead. If not, check those turns on
+   red, or add a rotation target partway through to set the direction. Don't round
+   the converted headings, because that can reverse the turn.
+
    Don't open new path files in BLine-GUI, or in BLine Web v1.0.0 or earlier. They
    show the path as empty, and saving can then erase it.
 2. **Paths and poses written in Java.** Convert these yourself, including headings
